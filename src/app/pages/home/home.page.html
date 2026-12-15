@@ -1,0 +1,135 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Telemetría Ambiental</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-card>
+    <ion-card-header>
+      <ion-card-subtitle>Parámetros Geográficos</ion-card-subtitle>
+      <ion-card-title>Seleccionar Ubicación</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="ion-margin-bottom">
+        <p style="margin-bottom: 8px; font-weight: 500;">Ubicaciones rápidas:</p>
+        @for (ubi of ubicaciones; track ubi.nombre) {
+          <ion-chip color="primary" (click)="seleccionarUbicacion(ubi)">
+            <ion-icon name="location-outline"></ion-icon>
+            <ion-label>{{ ubi.nombre }}</ion-label>
+          </ion-chip>
+        }
+      </div>
+
+      <ion-grid class="ion-no-padding">
+        <ion-row>
+          <ion-col size="6" class="ion-padding-end">
+            <ion-item fill="outline">
+              <ion-input
+                label="Latitud"
+                labelPlacement="floating"
+                type="number"
+                step="any"
+                [(ngModel)]="latitud">
+              </ion-input>
+            </ion-item>
+          </ion-col>
+
+          <ion-col size="6" class="ion-padding-start">
+            <ion-item fill="outline">
+              <ion-input
+                label="Longitud"
+                labelPlacement="floating"
+                type="number"
+                step="any"
+                [(ngModel)]="longitud">
+              </ion-input>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="buscarManual()">
+        <ion-icon slot="start" name="search-outline"></ion-icon>
+        Consultar Telemetría
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  @if (cargando) {
+    <div class="ion-text-center ion-padding">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Obteniendo datos satelitales...</p>
+    </div>
+  }
+
+  @if (errorMsg) {
+    <ion-card color="danger">
+      <ion-card-content>{{ errorMsg }}</ion-card-content>
+    </ion-card>
+  }
+
+  @if (weatherData && !cargando) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>
+          Elevación: {{ weatherData.elevation }} m | Zona: {{ weatherData.timezone_abbreviation }}
+        </ion-card-subtitle>
+        <ion-card-title>{{ ciudadActual }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-grid>
+          <ion-row class="ion-text-center">
+            <ion-col size="12" size-md="4">
+              <ion-card color="light" class="ion-no-margin ion-margin-bottom">
+                <ion-card-content>
+                  <ion-icon name="thermometer-outline" size="large" color="danger"></ion-icon>
+                  <h2>
+                    <strong>
+                      {{ weatherData.current.temperature_2m }} {{ weatherData.current_units.temperature_2m }}
+                    </strong>
+                  </h2>
+                  <p>Temperatura</p>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+
+            <ion-col size="12" size-md="4">
+              <ion-card color="light" class="ion-no-margin ion-margin-bottom">
+                <ion-card-content>
+                  <ion-icon name="water-outline" size="large" color="primary"></ion-icon>
+                  <h2>
+                    <strong>
+                      {{ weatherData.current.relative_humidity_2m }} {{ weatherData.current_units.relative_humidity_2m }}
+                    </strong>
+                  </h2>
+                  <p>Humedad Relativa</p>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+
+            <ion-col size="12" size-md="4">
+              <ion-card color="light" class="ion-no-margin">
+                <ion-card-content>
+                  <ion-icon name="speedometer-outline" size="large" color="success"></ion-icon>
+                  <h2>
+                    <strong>
+                      {{ weatherData.current.wind_speed_10m }} {{ weatherData.current_units.wind_speed_10m }}
+                    </strong>
+                  </h2>
+                  <p>Velocidad del Viento</p>
+                </ion-card-content>
+              </ion-card>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <p class="ion-text-center ion-margin-top" style="font-size: 0.85em; color: gray;">
+          Última lectura: {{ weatherData.current.time }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+  }
+</ion-content>

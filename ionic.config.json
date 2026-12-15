@@ -1,0 +1,7 @@
+{
+  "name": "Monitoreo",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
